@@ -32,13 +32,13 @@ const item: Variants = {
 const Hero: React.FC = () => (
   <section
     id="home"
-    className="isolate relative flex min-h-screen items-center overflow-hidden bg-primary pb-24 pt-32"
+    className="isolate relative flex min-h-screen items-center overflow-hidden bg-primary pb-24 pt-28 sm:pt-32"
   >
     <AnimatedBackground />
 
     <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.2fr_1fr]">
-        <motion.div variants={container} initial="hidden" animate="show" className="order-2 lg:order-1">
+        <motion.div variants={container} initial="hidden" animate="show">
           <motion.span
             variants={item}
             className="inline-flex items-center gap-2.5 rounded-full border border-live/30 bg-live/[0.1] px-3.5 py-1.5 text-xs font-semibold text-live shadow-[0_0_24px_-6px_rgba(52,211,153,0.5)]"
@@ -129,7 +129,7 @@ const Hero: React.FC = () => (
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="order-1 flex justify-center lg:order-2 lg:justify-end"
+          className="flex justify-center lg:justify-end"
         >
           <figure className="group isolate relative w-full max-w-[23rem]">
             {/* Bloom behind the panel */}

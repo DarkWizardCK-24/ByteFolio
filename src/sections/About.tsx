@@ -26,7 +26,7 @@ const cards = [
   {
     title: "DevOps",
     description:
-      "Linux, CI/CD pipelines and containers. Learning how code gets from a commit to production reliably.",
+      "I already ship with GitHub Actions and Docker. Now going deeper on Linux, containers and running services reliably.",
     icon: Server,
     badge: "Learning",
   },

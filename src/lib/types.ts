@@ -25,6 +25,8 @@ export interface TimelineItemData {
   description: string;
   details?: string[];
   credentialId?: string;
+  /** Student role: listed on the timeline but left out of the industry-experience total. */
+  student?: boolean;
 }
 
 export interface Certification {

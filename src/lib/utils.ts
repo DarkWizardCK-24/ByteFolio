@@ -147,7 +147,7 @@ const SKILL_COLORS: Record<string, string> = {
   Web: "text-indigo-400",
   Windows: "text-sky-400",
   Linux: "text-yellow-400",
-  VsCode: "text-blue-400",
+  "VS Code": "text-blue-400",
   Xcode: "text-sky-400",
   Postman: "text-orange-400",
   "Android Studio": "text-green-400",

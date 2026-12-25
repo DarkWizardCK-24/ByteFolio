@@ -48,7 +48,7 @@ const Stats: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
-  const years = totalExperienceMonths(experiences.map((e) => e.period)) / 12;
+  const years = totalExperienceMonths(experiences.filter((e) => !e.student).map((e) => e.period)) / 12;
 
   const stats: Stat[] = [
     { value: webProjects.length, label: "Web projects", hint: "Next.js, React & full-stack" },
@@ -57,8 +57,8 @@ const Stats: React.FC = () => {
       value: years,
       decimals: 1,
       suffix: "+",
-      label: "Years in tech",
-      hint: `Across ${experiences.length} roles`,
+      label: "Years in industry",
+      hint: "Including internships",
     },
     { value: certifications.length, label: "Certifications", hint: "Courses completed" },
   ];
@@ -66,7 +66,7 @@ const Stats: React.FC = () => {
   return (
     <section className="border-y border-line bg-secondary">
       <div ref={ref} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="-mx-5 grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
+        <div className="-mx-4 grid grid-cols-2 gap-px bg-line sm:-mx-5 lg:grid-cols-4">
           {stats.map(({ value, decimals = 0, suffix = "", label, hint }, i) => (
             <motion.div
               key={label}

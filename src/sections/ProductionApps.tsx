@@ -70,7 +70,7 @@ const ProductionApps: React.FC = () => (
           );
 
           const cls = `surface surface-hover spotlight group relative flex h-full flex-col overflow-hidden p-5 ${
-            index < 3 ? "lg:col-span-2" : "lg:col-span-3"
+            productionApps.length !== 4 && index < 3 ? "lg:col-span-2" : "lg:col-span-3"
           }`;
           const motionProps = {
             initial: { opacity: 0, y: 18 },

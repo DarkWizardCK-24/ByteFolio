@@ -12,11 +12,13 @@ interface ProjectCardProps {
   project: Project;
   index: number;
   variant: CardVariant;
+  /** Hidden on phones until the group is expanded. */
+  collapsed?: boolean;
 }
 
 const CHIP_LIMIT: Record<CardVariant, number> = { big: 5, wide: 3, small: 2 };
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, variant }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, variant, collapsed = false }) => {
   const [modalOpen, setModalOpen] = useState(false);
 
   const accent = getAccent(project);
@@ -65,7 +67,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, variant }) =>
         aria-label={`View details for ${project.title}`}
         className={`surface surface-hover spotlight group relative flex min-h-[22rem] cursor-pointer flex-col overflow-hidden sm:h-full ${
           isBig ? "edge-gradient" : ""
-        } ${VARIANT_SPAN[variant]} ${isWide ? "sm:flex-row" : ""}`}
+        } ${VARIANT_SPAN[variant]} ${isWide ? "sm:flex-row" : ""} ${collapsed ? "max-sm:hidden" : ""}`}
       >
         <div className={`relative shrink-0 overflow-hidden bg-primary ${thumbHeight}`}>
           {/* Blurred backdrop fills the frame; the real screenshot sits on top, fully visible */}

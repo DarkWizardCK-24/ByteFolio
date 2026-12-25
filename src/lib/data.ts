@@ -46,14 +46,6 @@ export const productionApps: ProductionApp[] = [
     links: [{ label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.aidocscanner" }],
   },
   {
-    name: "AI Cleaner",
-    platform: "Google Play",
-    tagline: "Free up storage and speed",
-    description: "Cleans junk, cache and duplicate files to boost storage and speed, working fully offline.",
-    tags: ["Android"],
-    links: [{ label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.atulmore.ai_cleaner" }],
-  },
-  {
     name: "Quotation System",
     platform: "Web app",
     tagline: "Quotes, invoices and client chats in one place",
@@ -87,7 +79,7 @@ export const webProjects: Project[] = [
       "/projects/web/nexpulse/desktop-incidents.webp",
       "/projects/web/nexpulse/mobile-overview.webp",
     ],
-    skills: ["Next.js", "Typescript", "Tailwind CSS", "FastAPI", "Supabase", "PostgreSQL", "Vercel"],
+    skills: ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "Supabase", "PostgreSQL", "Vercel"],
     github: "https://github.com/DarkWizardCK-24/NexPulse",
     live: "https://nex-pulse.vercel.app",
   },
@@ -115,7 +107,7 @@ export const webProjects: Project[] = [
       "/projects/web/ledgerline/journal-entry-balanced-mobile.png",
       "/projects/web/ledgerline/gst-mobile.png",
     ],
-    skills: ["Next.js", "Typescript", "Tailwind CSS", "FastAPI", "Supabase", "PostgreSQL", "PWA"],
+    skills: ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "Supabase", "PostgreSQL", "PWA"],
     github: "https://github.com/DarkWizardCK-24/LedgerLine",
     live: "https://ledgerline-alpha-five.vercel.app",
   },
@@ -142,7 +134,7 @@ export const webProjects: Project[] = [
       "/projects/web/vaultspark/mobile-vault-2fa.png",
       "/projects/web/vaultspark/mobile-recovery-key.png",
     ],
-    skills: ["Next.js", "Typescript", "Tailwind CSS", "Firebase", "Vercel"],
+    skills: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Vercel"],
     github: "https://github.com/DarkWizardCK-24/VaultSpark",
     live: "https://vault-spark.vercel.app",
   },
@@ -170,7 +162,7 @@ export const webProjects: Project[] = [
       "/projects/web/lensly/compare-desktop.png",
       "/projects/web/lensly/budgets-desktop.png",
     ],
-    skills: ["Next.js", "Typescript", "Tailwind CSS", "FastAPI", "Supabase", "PostgreSQL"],
+    skills: ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "Supabase", "PostgreSQL"],
     github: "https://github.com/DarkWizardCK-24/Lensly",
     live: "https://lensly-seven.vercel.app",
   },
@@ -197,7 +189,7 @@ export const webProjects: Project[] = [
       "/projects/web/devhub/vault.png",
       "/projects/web/devhub/admin-audit.png",
     ],
-    skills: ["Next.js", "Typescript", "FastAPI", "Supabase", "Vercel"],
+    skills: ["Next.js", "TypeScript", "FastAPI", "Supabase", "Vercel"],
     github: "https://github.com/DarkWizardCK-24/DevHub",
     live: "https://dev-hub-one-opal.vercel.app",
   },
@@ -223,7 +215,7 @@ export const webProjects: Project[] = [
       "/projects/web/prism-link/desktop-profile.png",
       "/projects/web/prism-link/mobile-profile.png",
     ],
-    skills: ["Next.js", "Typescript", "Tailwind CSS", "Firebase", "Framer Motion", "Vercel"],
+    skills: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Framer Motion", "Vercel"],
     github: "https://github.com/DarkWizardCK-24/Prism-Link",
     live: "https://prism-link.vercel.app",
   },
@@ -452,7 +444,7 @@ export const experiences: TimelineItemData[] = [
     period: "May 2025 - Sept 2025",
     description:
       "Developed mobile applications of medical services with a focus on performance and user experience on Android and iOS.",
-    details: ["Flutter and Dart", "Xcode", "VsCode"],
+    details: ["Flutter and Dart", "Xcode", "VS Code"],
   },
   {
     title: "Web & Flutter Developer Intern - LawCrust Global Consultancy, Navi Mumbai",
@@ -471,6 +463,7 @@ export const experiences: TimelineItemData[] = [
   {
     title: "Joint Technical Head - IEEE-PCE, Navi Mumbai",
     period: "Sept 2022 - May 2024",
+    student: true,
     description:
       "Promoted to Joint Technical Head, leading and mentoring a technical team with task delegation and project guidance. Organized workshops, designed Google Forms for data management, and configured devices to support events.",
     details: ["Leadership", "Teamlead", "Responsible", "Mentorship", "Communication - Coordination"],
@@ -528,7 +521,6 @@ export const skillCategories: SkillCategory[] = [
     icon: Code2,
     skills: [
       { name: "TypeScript", icon: SiTypescript },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
       { name: "Dart", icon: FaDartLang },
       { name: "Python", icon: SiPython },
     ],
@@ -538,6 +530,7 @@ export const skillCategories: SkillCategory[] = [
     icon: Cpu,
     skills: [
       { name: "Next.js", icon: SiNextdotjs },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
       { name: "Flutter", icon: SiFlutter },
       { name: "Firebase", icon: SiFirebase },
       { name: "Supabase", icon: SiSupabase },
@@ -562,7 +555,7 @@ export const skillCategories: SkillCategory[] = [
     title: "Tools",
     icon: Wrench,
     skills: [
-      { name: "VsCode", icon: VscVscodeInsiders },
+      { name: "VS Code", icon: VscVscodeInsiders },
       { name: "Xcode", icon: SiXcode },
       { name: "Android Studio", icon: SiAndroidstudio },
       { name: "Database", icon: FaDatabase },
@@ -581,7 +574,7 @@ export const focusAreas: FocusArea[] = [
   {
     name: "DevOps",
     status: "Learning",
-    detail: "CI/CD pipelines, containers and deployment workflows, the path from commit to production.",
+    detail: "Already shipping with GitHub Actions and Docker; going deeper on containers, deployment and running services in production.",
     icon: Server,
   },
   {

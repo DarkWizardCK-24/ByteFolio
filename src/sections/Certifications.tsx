@@ -18,7 +18,7 @@ const Certifications: React.FC = () => {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           title="Certifications"
-          lede="Courses completed and signed off, from Flutter and JavaScript through to databases. The spine on each card marks what it certifies."
+          lede="Courses completed and signed off, from Flutter and Dart through to databases. The spine on each card marks what it certifies."
           meta={[
             { value: certifications.length, label: "Credentials" },
             { value: issuers.size, label: "Issuers" },

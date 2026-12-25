@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
@@ -7,6 +8,9 @@ import SectionHeader from "@/components/SectionHeader";
 import { webProjects, flutterProjects } from "@/lib/data";
 import { getBentoLayout } from "@/lib/utils";
 import type { Project } from "@/lib/types";
+
+/** Cards shown per group on phones before "Show all"; larger screens always show every card. */
+const MOBILE_LIMIT = 3;
 
 interface ShowcaseProps {
   id: string;
@@ -17,6 +21,13 @@ interface ShowcaseProps {
 
 const Showcase: React.FC<ShowcaseProps> = ({ id, title, blurb, projects }) => {
   const { variants, gap } = getBentoLayout(projects.length);
+  const [expanded, setExpanded] = useState(false);
+
+  const toggle = () => {
+    // Collapsing removes the cards above the button, so bring the group back into view
+    if (expanded) document.getElementById(id)?.scrollIntoView();
+    setExpanded(!expanded);
+  };
 
   return (
     <div id={id}>
@@ -28,8 +39,14 @@ const Showcase: React.FC<ShowcaseProps> = ({ id, title, blurb, projects }) => {
 
       <div className="grid auto-rows-auto grid-cols-1 gap-4 sm:auto-rows-[22rem] sm:grid-cols-2 lg:grid-cols-4">
         {projects.map((project, index) => (
-          <ProjectCard key={project.title} project={project} index={index} variant={variants[index]} />
+          <ProjectCard key={project.title} project={project} index={index} variant={variants[index]} collapsed={!expanded && index >= MOBILE_LIMIT} />
         ))}
+
+        {projects.length > MOBILE_LIMIT && (
+          <button type="button" onClick={toggle} aria-expanded={expanded} className="btn btn-ghost sm:hidden">
+            {expanded ? "Show fewer" : `Show all ${projects.length} ${title} projects`}
+          </button>
+        )}
 
         {gap > 0 && (
           <motion.a
@@ -64,7 +81,7 @@ const Projects: React.FC = () => (
     <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <SectionHeader
         title="Selected work"
-        lede="Ten products I picked for depth: accounting, encryption, payments, offline sync and data pipelines. Open any card for screenshots, the engineering highlights and links."
+        lede="Products I picked for depth: accounting, encryption, payments, offline sync and data pipelines. Open any card for screenshots, the engineering highlights and links."
         meta={[
           { value: webProjects.length, label: "Web" },
           { value: flutterProjects.length, label: "Flutter" },
