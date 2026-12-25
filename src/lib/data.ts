@@ -67,6 +67,31 @@ export const productionApps: ProductionApp[] = [
 
 export const webProjects: Project[] = [
   {
+    title: "NexPulse",
+    tagline: "API uptime and health monitoring for your own projects",
+    description:
+      "Import a project's endpoints from its OpenAPI document or a Postman collection, choose which to watch, and NexPulse checks them on a schedule with real requests, including POST, PUT, PATCH and DELETE once you confirm them. Live status, uptime and response-time charts, per-endpoint reports with CSV export, incidents that open and resolve themselves, and email alerts. Light and dark themes, plus a platform admin area for users, workspaces, projects and the audit log.",
+    highlights: [
+      "Modular monolith with microservice boundaries: five services, each with its own Postgres schema and role, talking only through public interfaces that a test enforces",
+      "Checker workers claim due checks with SELECT ... SKIP LOCKED, so several can run without checking anything twice",
+      "Flaky-aware status: a recovery is operational at once, while three failures in the last ten checks mark it degraded",
+      "Incidents and email alerts flow through an outbox; email goes out over Brevo's HTTPS API because free hosts block SMTP ports",
+      "Deploys are gated: lint, tests and a Docker build must pass before Render and Vercel deploy, then the pipeline waits for the new version to answer /health",
+    ],
+    images: [
+      "/projects/web/nexpulse/desktop-overview-dark.webp",
+      "/projects/web/nexpulse/desktop-overview-light.webp",
+      "/projects/web/nexpulse/desktop-monitors.webp",
+      "/projects/web/nexpulse/desktop-monitor-detail.webp",
+      "/projects/web/nexpulse/desktop-response-chart.webp",
+      "/projects/web/nexpulse/desktop-incidents.webp",
+      "/projects/web/nexpulse/mobile-overview.webp",
+    ],
+    skills: ["Next.js", "Typescript", "Tailwind CSS", "FastAPI", "Supabase", "PostgreSQL", "Vercel"],
+    github: "https://github.com/DarkWizardCK-24/NexPulse",
+    live: "https://nex-pulse.vercel.app",
+  },
+  {
     title: "LedgerLine",
     tagline: "Double-entry accounting for small businesses",
     description:
@@ -206,6 +231,35 @@ export const webProjects: Project[] = [
 
 
 export const flutterProjects: Project[] = [
+  {
+    title: "SmartBus",
+    tagline: "Intercity bus tickets, live tracking and fleet management",
+    description:
+      "Passengers search routes by city or stop, pick boarding and drop-off points on a map, pay with Razorpay and get a QR ticket that turns \"Verified\" the moment the conductor scans it. Conductors run trips, share the bus's GPS position and scan tickets from the same Flutter app. Operators manage buses, routes, schedules, fares, bookings and payments in a Next.js admin panel, all backed by a FastAPI service.",
+    highlights: [
+      "The server decides everything: apps send intents, and fares (in integer paise, with distance-based pricing and concessions) are computed only on the backend",
+      "QR tickets are HMAC tokens with only their hash stored; a scan consumes the ticket atomically, so a second scan says \"already used\"",
+      "Razorpay payments verified on the server by signature and webhook",
+      "Ticket status updates live over Supabase Realtime, with polling as a fallback; tracking shows \"unavailable\" rather than guessing a position",
+      "Three apps in one system: Flutter (Riverpod, go_router) for passengers and conductors, a Next.js admin panel, and FastAPI on Postgres with RLS",
+    ],
+    images: [
+      "/projects/flutter/smartbus/admin-dashboard.webp",
+      "/projects/flutter/smartbus/mobile-home.webp",
+      "/projects/flutter/smartbus/mobile-search-results.webp",
+      "/projects/flutter/smartbus/mobile-route-map.webp",
+      "/projects/flutter/smartbus/mobile-ticket.webp",
+      "/projects/flutter/smartbus/mobile-live-tracking.webp",
+      "/projects/flutter/smartbus/mobile-conductor.webp",
+      "/projects/flutter/smartbus/mobile-scan-valid.webp",
+      "/projects/flutter/smartbus/mobile-home-night.webp",
+      "/projects/flutter/smartbus/admin-route-editor.webp",
+      "/projects/flutter/smartbus/admin-tracking.webp",
+      "/projects/flutter/smartbus/admin-reports.webp",
+    ],
+    skills: ["Flutter", "Dart", "Riverpod", "Next.js", "FastAPI", "Supabase", "Razorpay"],
+    github: "https://github.com/DarkWizardCK-24/Smart-Bus-App",
+  },
   {
     title: "CardVault",
     tagline: "Your cards, privately held",
