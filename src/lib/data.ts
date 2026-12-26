@@ -433,7 +433,7 @@ export const flutterProjects: Project[] = [
 
 export const experiences: TimelineItemData[] = [
   {
-    title: "Software Developer - Aainova, Navi Mumbai",
+    title: "Software Developer - Aainova (AAIBUZZ), Navi Mumbai",
     period: "Jan 2026 - Present",
     description:
       "Started on the mobile side, building cross-platform apps in Flutter, and grew into full-stack work across the product. Now I run several projects end to end: the mobile apps, the web apps, the backend services behind them, and the admin panels the team works in day to day.",
